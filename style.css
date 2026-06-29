@@ -1,0 +1,343 @@
+/* 1. VARIABLE & RESET */
+:root {
+    --primary-blue: #1e2a78;
+    --secondary-blue: #2c2fa3;
+    --accent-gold: #ffd700;
+    --light-bg: #f2f2f2;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* 2. HEADER */
+.header {
+    background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+    color: var(--white);
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    width: 50px;
+    margin-right: 15px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+}
+
+.title b {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.visi {
+    font-size: 12px;
+    margin-top: 4px;
+    color: var(--accent-gold);
+}
+
+.menu {
+    margin-left: auto;
+    font-size: 22px;
+    border: 2px solid var(--white);
+    padding: 5px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu:hover {
+    background: var(--white);
+    color: var(--primary-blue);
+}
+
+/* 3. MENU FULLSCREEN */
+.menu-full {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(30, 42, 120, 0.98);
+    color: var(--white);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.exit-btn {
+    position: absolute;
+    top: 30px; right: 30px;
+    background: var(--white);
+    color: var(--primary-blue);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+}
+
+.menu-full ul {
+    list-style: none;
+    text-align: center;
+}
+
+.menu-full li {
+    font-size: 22px;
+    margin: 15px 0;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-full li:hover {
+    color: var(--accent-gold);
+}
+
+.submenu {
+    display: none;
+    font-size: 18px;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.active-menu {
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+/* 4. SLIDER */
+.judul {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--white);
+}
+
+.slider {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+}
+
+.slides img {
+    width: 100%;
+    height: auto;
+     object-fit: cover;
+     background: #000;
+    flex-shrink: 0;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: var(--white);
+    border: none;
+    font-size: 24px;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.next { right: 0; }
+
+.dots {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.dots span {
+    height: 12px; width: 12px;
+    background: #bbb;
+    display: inline-block;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.dots .active {
+    background: var(--secondary-blue);
+    width: 25px;
+    border-radius: 10px;
+}
+
+/* 5. CARDS */
+.card-container {
+    display: flex;
+    gap: 20px;
+    padding: 40px 5%;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 280px;
+    background: linear-gradient(var(--secondary-blue), var(--primary-blue));
+    color: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.btn {
+    background: var(--white);
+    color: var(--secondary-blue);
+    padding: 12px 25px;
+    border: none;
+    margin-top: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--accent-gold);
+}
+
+/* 6. NEWS SECTION */
+.news-section {
+    background: var(--white);
+    padding: 60px 5%;
+}
+
+.news-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.news-header h2 {
+    font-size: 28px;
+    color: var(--primary-blue);
+}
+
+.news-header hr {
+    width: 80px;
+    border: 2px solid var(--secondary-blue);
+    margin: 10px auto;
+}
+
+.news-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.main-news { flex: 2; }
+.sidebar-news { flex: 1; }
+
+.news-item {
+    display: flex;
+    background: var(--white);
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.news-item:hover { transform: scale(1.02); }
+
+.news-item img {
+    width: 220px;
+    height: 160px;
+    object-fit: cover;
+}
+
+.news-body { padding: 20px; }
+.news-body h3 { color: var(--secondary-blue); margin-bottom: 10px; }
+
+/* 7. FOOTER */
+.footer-info {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.sosmed-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.sosmed-icons a {
+    width: 40px; height: 40px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.sosmed-icons a:hover {
+    background: var(--accent-gold);
+    transform: rotate(360deg);
+}
+
+.footer-bottom {
+    background: #101851;
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* 8. RESPONSIVE (MOBILE) */
+@media (max-width: 768px) {
+    .news-container {
+        flex-direction: column;
+    }
+    
+    .news-item {
+        flex-direction: column;
+    }
+    
+    .news-item img {
+        width: 100%;
+        height: 200px;
+    }
+    
+    .slides img {
+        height: 300px;
+    }
+}

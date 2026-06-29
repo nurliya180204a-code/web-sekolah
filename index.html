@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>MAS SABILIL MUKARROMAH</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(to right, #1e2a78, #2c2fa3);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    margin-right: 10px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+}
+
+.visi {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #ffd700;
+}
+
+.menu {
+    margin-left: auto;
+    font-size: 25px;
+    border: 2px solid white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: none;
+}
+
+/* NAVBAR HORIZONTAL */
+.nav-horizontal-container {
+    background: #ffffff;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-h-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-h-item {
+    position: relative;
+}
+
+.nav-h-item > a {
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 20px 15px;
+    display: block;
+    transition: 0.3s;
+}
+
+.nav-h-item:hover > a {
+    color: #2c2fa3;
+    background: #f8f9fa;
+}
+
+/* Dropdown Horizontal */
+.dropdown-h {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 8px 166px rgba(0,0,0,0.1);
+    border-top: 3px solid #2c2fa3;
+}
+
+.dropdown-h a {
+    color: #444;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-h a:hover {
+    background: #f1f3ff;
+    color: #2c2fa3;
+}
+
+.nav-h-item:hover .dropdown-h {
+    display: block;
+}
+
+.btn-nav-login {
+    background: #ffd700;
+    margin: 10px 5px;
+    border-radius: 5px;
+}
+
+.btn-nav-login a {
+    color: #1e2a78 !important;
+    padding: 10px 15px !important;
+}
+
+/* MENU FULL SCREEN Mobile */
+.menu-full {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #2c2fa3;
+    color: white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2000;
+}
+
+.exit-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: #2c2fa3;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+}
+
+.menu-full ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.menu-full li {
+    font-size: 22px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.submenu {
+    display: none;
+    font-size: 18px;
+}
+
+.active-menu {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* BUTTON KELULUSAN */
+.btn-kelulusan {
+    border: 2px solid white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* LOGIN BOX MOBILE */
+.login-box {
+    display: none;
+    background: white;
+    color: black;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.login-box input {
+    width: 80%;
+    padding: 8px;
+    margin: 5px;
+}
+
+/* JUDUL */
+.judul {
+    text-align: center;
+    padding: 20px;
+}
+
+/* SLIDER */
+.slider {
+    position: relative;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.0s ease;
+}
+
+.slides img {
+    width: 100%;
+    height: 800px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 20px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.dots {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.dots span {
+    height: 10px;
+    width: 10px;
+    background: gray;
+    display: inline-block;
+    border-radius: 50%;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.dots .active {
+    background: blue;
+}
+
+/* CARD */
+.card-container {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    flex: 1;
+    background: linear-gradient(#2c2fa3, #1a1d7a);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.btn {
+    background: white;
+    color: #2c2fa3;
+    padding: 10px 20px;
+    border: none;
+    margin-top: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* BERITA */
+.news-section {
+    background: #fff;
+    padding: 40px 20px;
+}
+
+.news-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.news-header h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.news-header hr {
+    width: 100px;
+    border: 2px solid #2c2fa3;
+    margin: 10px auto;
+}
+
+.news-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.main-news {
+    flex: 2;
+}
+
+.sidebar-news {
+    flex: 1;
+}
+
+.news-item {
+    display: flex;
+    background: white;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+}
+
+.news-item img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.news-body {
+    padding: 15px;
+}
+
+.news-body h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #2c2fa3;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.news-excerpt {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.sidebar-title {
+    font-weight: bold;
+    color: #2c2fa3;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #2c2fa3;
+    display: inline-block;
+}
+
+.sidebar-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    cursor: pointer;
+}
+
+.sidebar-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* MODAL POPUP */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    color: #333;
+}
+
+/* TUNING FOOTER BERDASARKAN SCREENSHOT 2026-06-28 221421.png */
+.footer-info {
+    background: #1e2a78;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.info-text {
+    font-size: 13px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.info-text span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sosmed-icons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.sosmed-icons a {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1e2a78;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sosmed-icons a:hover {
+    background: #ffd700;
+    color: #1e2a78;
+}
+
+.back-to-top {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #101851;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border: 2px solid white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    background: #ffd700;
+    color: #101851;
+}
+
+.footer-bottom {
+    background: #4a4eff;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.btn-galeri {
+    background: #4a4eff;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .nav-horizontal-container { display: none; }
+    .menu { display: block; }
+    .footer-info {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding-bottom: 50px;
+    }
+    .info-text {
+        justify-content: center;
+    }
+    .back-to-top {
+        top: auto;
+        bottom: 10px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.video-item {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.video-item video {
+    width: 100%;
+    display: block;
+}
+
+.video-desc {
+    padding: 15px;
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* PROFIL & TENTANG SEKOLAH */
+.profile-banner {
+    background: linear-gradient(135deg, #81171b 0%, #b8262a 50%, #d32f2f 100%);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.profile-banner h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.profile-banner p {
+    margin: 5px 0 0;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-radius: 4px;
+}
+
+.about-container h2 {
+    color: #1e2a78;
+    font-size: 24px;
+    border-bottom: 2px solid #1e2a78;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.about-text {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+.about-image-box {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.about-image-box h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.about-image-box img {
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    border: 5px solid #eee;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.map-section {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.map-section h3 {
+    font-size: 20px;
+    color: #1e2a78;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.map-container {
+    position: relative;
+    padding-bottom: 45%;
+    height: 0;
+    overflow: hidden;
+    border: 3px solid #2c2fa3;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.vm-list-box {
+    padding-left: 20px;
+}
+
+.vm-list-box li {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* KEPALA SEKOLAH */
+.ks-profile-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-top: 25px;
+}
+
+.ks-photo-box {
+    flex: 1;
+    text-align: center;
+}
+
+.ks-photo-box img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border: 5px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 8px;
+}
+
+.ks-bio-box {
+    flex: 2;
+}
+
+.ks-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.ks-table td {
+    padding: 10px 5px;
+    vertical-align: top;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.ks-table td:first-child {
+    font-weight: bold;
+    color: #1e2a78;
+    width: 30%;
+}
+
+@media (max-width: 768px) {
+    .ks-profile-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .ks-photo-box { margin-bottom: 20px; }
+}
+
+/* TABEL DATA */
+.tabel-data-sekolah {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+}
+.tabel-data-sekolah th {
+    background-color: #1e2a78;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+.tabel-data-sekolah td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+.tabel-data-sekolah tr:nth-child(even) {
+    background-color: #fafafa;
+}
+.kotak-ringkasan-data {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.kartu-angka {
+    flex: 1;
+    background: #f7f8ff;
+    border-left: 4px solid #2c2fa3;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+}
+.kartu-angka h4 {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+}
+.kartu-angka p {
+    margin: 5px 0 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e2a78;
+}
+@media (max-width: 768px) {
+    .kotak-ringkasan-data { flex-direction: column; }
+}
+
+/* PENGUMUMAN & AGENDA */
+.card-pengumuman {
+    background: #fff;
+    border-left: 5px solid #ffd700;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-radius: 0 8px 8px 0;
+}
+.card-pengumuman h3 {
+    margin: 0 0 10px 0;
+    color: #1e2a78;
+}
+.meta-pengumuman {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+}
+.meta-pengumuman i {
+    margin-right: 5px;
+}
+.grid-agenda {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+.card-agenda {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+.agenda-date-box {
+    background: linear-gradient(135deg, #1e2a78, #2c2fa3);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+.agenda-date-box .day {
+    font-size: 28px;
+    display: block;
+}
+.agenda-date-box .month {
+    font-size: 14px;
+    text-transform: uppercase;
+}
+.agenda-body {
+    padding: 20px;
+    flex: 1;
+}
+.agenda-body h3 {
+    margin: 0 0 10px 0;
+    color: #2c2fa3;
+    font-size: 18px;
+}
+.agenda-detail-item {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+}
+.agenda-detail-item i {
+    width: 20px;
+    color: #ffd700;
+}
+
+/* APLIKASI INTERNAL */
+.grid-aplikasi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+.card-aplikasi {
+    background: #ffffff;
+    border-top: 4px solid #1e2a78;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+.card-aplikasi:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.icon-aplikasi {
+    font-size: 45px;
+    color: #2c2fa3;
+    margin-bottom: 15px;
+}
+.card-aplikasi h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 18px;
+}
+.card-aplikasi p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    height: 40px;
+    overflow: hidden;
+}
+.btn-aplikasi {
+    background: linear-gradient(135deg, #1e2a78, #2c2fa3);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+.btn-aplikasi:hover {
+    background: linear-gradient(135deg, #2c2fa3, #1e2a78);
+    box-shadow: 0 2px 8px rgba(44, 47, 163, 0.4);
+}
+
+/* MODAL REGISTRASI & SYSTEM INTERFACES */
+.auth-tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+.auth-tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #888;
+    transition: 0.2s;
+}
+.auth-tab-btn.active {
+    color: #2c2fa3;
+    border-bottom: 3px solid #2c2fa3;
+}
+.auth-input-field {
+    width: 80%;
+    padding: 10px;
+    margin: 8px auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    display: block;
+    box-sizing: border-box;
+}
+.auth-btn-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 80%;
+    margin: 15px auto 0;
+}
+.auth-submit-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="logo.png" class="logo">
+    <div class="title">
+        <b>MAS SABILIL MUKARROMAH</b>
+        <p class="visi">Mewujudkan generasi berakhlak mulia, berilmu, dan berprestasi</p>
+    </div>
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="nav-horizontal-container">
+    <ul class="nav-h-list">
+        <li class="nav-h-item">
+            <a href="#" onclick="showSection('beranda')">Beranda <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-h">
+                <a href="#" onclick="filterBeranda('berita')">Berita</a>
+                <a href="#" onclick="filterBeranda('galeri')">Galeri</a>
+                <a href="#" onclick="filterBeranda('video')">Video</a>
+            </div>
+        </li>
+        <li class="nav-h-item">
+            <a href="#">Profil <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-h">
+                <a href="#" onclick="showSection('tentang')">Tentang Sekolah</a>
+                <a href="#" onclick="showSection('visimisi')">Visi dan Misi</a>
+                <a href="#" onclick="showSection('kepala')">Kepala Sekolah</a>
+            </div>
+        </li>
+        <li class="nav-h-item">
+            <a href="#">Data <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-h">
+                <a href="#" onclick="showSection('sapras')">Sapras</a>
+                <a href="#" onclick="showSection('guru')">Guru</a>
+                <a href="#" onclick="showSection('siswa')">Siswa</a>
+            </div>
+        </li>
+        <li class="nav-h-item">
+            <a href="#">Informasi <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-h">
+                <a href="#" onclick="showSection('pengumuman')">Pengumuman</a>
+                <a href="#" onclick="showSection('agenda')">Agenda Kegiatan</a>
+            </div>
+        </li>
+        <li class="nav-h-item"><a href="#" onclick="showSection('aplikasi')">Aplikasi</a></li>
+        <li class="nav-h-item btn-nav-login"><a href="#" id="desktop-login-text" onclick="openModal('modalLoginHorizontal')">Login</a></li>
+    </ul>
+</div>
+
+<div class="menu-full" id="menuFull">
+    <button class="exit-btn" onclick="closeMenu()">✖ Exit</button>
+    <ul>
+        <li onclick="toggleDropdown('berandaSub')">Beranda ▾</li>
+        <ul class="submenu" id="berandaSub">
+            <li onclick="setActive(this); closeMenu(); filterBeranda('berita')">Berita</li>
+            <li onclick="setActive(this); closeMenu(); filterBeranda('galeri')">Galeri</li>
+            <li onclick="setActive(this); closeMenu(); filterBeranda('video')">Video</li>
+        </ul>
+
+        <li onclick="toggleDropdown('profilSub')">Profil ▾</li>
+        <ul class="submenu" id="profilSub">
+            <li onclick="setActive(this); closeMenu(); showSection('tentang')">Tentang Sekolah</li>
+            <li onclick="setActive(this); closeMenu(); showSection('visimisi')">Visi dan Misi</li>
+            <li onclick="setActive(this); closeMenu(); showSection('kepala')">Kepala Sekolah</li>
+        </ul>
+
+        <li onclick="toggleDropdown('dataSub')">Data ▾</li>
+        <ul class="submenu" id="dataSub">
+            <li onclick="setActive(this); closeMenu(); showSection('sapras')">Sapras</li>
+            <li onclick="setActive(this); closeMenu(); showSection('guru')">Guru</li>
+            <li onclick="setActive(this); closeMenu(); showSection('siswa')">Siswa</li>
+        </ul>
+
+        <li onclick="toggleDropdown('infoSub')">Informasi ▾</li>
+        <ul class="submenu" id="infoSub">
+            <li onclick="setActive(this); closeMenu(); showSection('pengumuman')">Pengumuman</li>
+            <li onclick="setActive(this); closeMenu(); showSection('agenda')">Agenda Kegiatan</li>
+        </ul>
+
+        <li onclick="setActive(this); closeMenu(); showSection('aplikasi')">Aplikasi</li>
+
+        <li class="btn-kelulusan">Pengumuman Kelulusan</li>
+        <li class="btn-kelulusan" id="mobile-login-trigger" onclick="toggleLogin()">Login / Register</li>
+
+        <div class="login-box" id="loginBox">
+            <div style="margin-bottom: 10px; font-weight: bold; font-size: 14px;">
+                <span id="mobile-tab-login" onclick="switchMobileAuth('login')" style="color: blue; cursor: pointer; margin-right: 15px; border-bottom: 2px solid blue;">Masuk</span>
+                <span id="mobile-tab-register" onclick="switchMobileAuth('register')" style="color: gray; cursor: pointer;">Daftar</span>
+            </div>
+            
+            <div id="mobile-login-form-area">
+                <input type="text" id="m-user-login" placeholder="Username"><br>
+                <input type="password" id="m-pass-login" placeholder="Password"><br>
+                <button onclick="prosesLoginAplikasi('m-user-login', 'm-pass-login', true)" class="btn" style="margin-top:5px; width:85%">Masuk</button>
+            </div>
+
+            <div id="mobile-register-form-area" style="display: none;">
+                <input type="text" id="m-user-reg" placeholder="Buat Username"><br>
+                <input type="password" id="m-pass-reg" placeholder="Buat Password"><br>
+                <button onclick="prosesRegisterAplikasi('m-user-reg', 'm-pass-reg', true)" class="btn" style="margin-top:5px; width:85%; background: #4caf50; color: white;">Daftar Akun</button>
+            </div>
+        </div>
+    </ul>
+</div>
+
+<!-- SECTION TENTANG SEKOLAH -->
+<div id="about-school-section" style="display: none;">
+    <div class="profile-banner">
+        <h1>PROFIL</h1>
+        <p>Tentang MAS SABILIL MUKARROMAH</p>
+    </div>
+    <div class="about-container">
+        <h2>TENTANG MAS SABILIL MUKARROMAH</h2>
+        <div class="about-text">
+            <p><strong>MAS SABILIL MUKARROMAH</strong> merupakan Madrasah Aliyah Swasta yang berlokasi strategis di Jl. KH. Mukarrom, Kecamatan Cermee, Kabupaten Bondowoso, Jawa Timur. Sebagai lembaga pendidikan menengah berciri khas Islami, madrasah ini berkomitmen penuh dalam menyelenggarakan pendidikan bermutu guna melahirkan generasi muda yang tidak hanya cerdas secara intelektual, namun juga kokoh dalam fondasi iman, takwa, dan akhlakul karimah.</p>
+            <p>Dalam perkembangannya, MAS SABILIL MUKARROMAH senantiasa beradaptasi dengan kemajuan teknologi dan dinamika pendidikan modern. Madrasah ini memfasilitasi proses pembelajaran aktif dengan kurikulum nasional terintegrasi nilai keagamaan, serta didukung oleh tenaga pendidik profesional yang berdedikasi tinggi dalam membimbing bakat, minat, hingga potensi akademik maupun non-akademik siswa.</p>
+            <p>Tidak hanya berfokus pada ruang kelas formal, lingkungan MAS SABILIL MUKARROMAH dirancang kondusif untuk pembiasaan karakter positif, kepemimpinan, dan kemandirian melalui program ekstrakurikuler serta kegiatan keagamaan rutin. Melalui sinergi erat antara madrasah, orang tua, dan masyarakat, kami terus melangkah pasti untuk menjadi pusat keunggulan pendidikan Islami terdepan di wilayah Bondowoso dan sekitarnya.</p>
+        </div>
+        <div class="about-image-box">
+            <h3>Tentang MAS SABILIL MUKARROMAH</h3>
+            <img src="gbr-sekolah.jpg" alt="Gedung MAS SABILIL MUKARROMAH" onerror="this.src='img/galeri1.jpg.jpeg'">
+        </div>
+        <div class="map-section">
+            <h3>Lokasi MAS SABILIL MUKARROMAH</h3>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15794.664448564197!2d113.9877864!3d-7.930965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd6da4290bb3535%3A0xe5c2b2a21d174010!2sCermee%2C%20Kabupaten%20Bondowoso%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1719532200000!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION VISI MISI -->
+<div id="visi-misi-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #101851 0%, #1e2a78 50%, #2c2fa3 100%);">
+        <h1>PROFIL</h1>
+        <p>Visi dan Misi</p>
+    </div>
+    <div class="about-container">
+        <h2>VISI MAS SABILIL MUKARROMAH</h2>
+        <div class="about-text">
+            <blockquote style="font-size: 18px; font-style: italic; font-weight: bold; color: #1e2a78; border-left: 5px solid #ffd700; padding-left: 15px; margin: 20px 0;">
+                "Mewujudkan generasi berakhlak mulia, berilmu, dan berprestasi."
+            </blockquote>
+        </div>
+        <h2>MISI MAS SABILIL MUKARROMAH</h2>
+        <div class="about-text">
+            <p>Untuk mencapai visi yang dicita-citakan, MAS SABILIL MUKARROMAH menetapkan misi-misi strategis sebagai berikut:</p>
+            <ul class="vm-list-box">
+                <li>Menyelenggarakan proses pendidikan pendidikan menengah Islami yang unggul, terintegrasi, dan adaptif terhadap kemajuan zaman.</li>
+                <li>Menanamkan nilai-nilai keagamaan, akhlakul karimah, keteladanan, serta disiplin tinggi di lingkungan madrasah.</li>
+                <li>Mengembangkan potensi akademik dan non-akademik secara optimal guna mengukir prestasi di tingkat daerah maupun nasional.</li>
+                <li>Membangun sinergi kolaboratif bersama seluruh elemen masyarakat, instansi terkait, dan wali murid demi menyukseskan pendidikan berkelanjutan.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION PROFILE KEPALA SEKOLAH -->
+<div id="kepala-sekolah-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #0e4f1f 0%, #1b7333 50%, #2e964b 100%);">
+        <h1>PROFIL</h1>
+        <p>Sambutan Kepala Sekolah</p>
+    </div>
+    <div class="about-container">
+        <h2>SAMBUTAN KEPALA MAS SABILIL MUKARROMAH</h2>
+        <div class="ks-profile-wrapper">
+            <div class="ks-photo-box">
+                <img src="kepala-sekolah.jpg.jpeg" alt="Foto Kepala MAS SABILIL MUKARROMAH" onerror="this.src='img/kepala1.jpg.jpeg'">
+            </div>
+            <div class="ks-bio-box">
+                <div class="about-text" style="margin-bottom: 15px;">
+                    <p><em>Assalamu'alaikum Warahmatullahi Wabarakatuh,</em></p>
+                    <p>Selamat datang di platform informasi resmi MAS SABILIL MUKARROMAH Cermee, Bondowoso. Puji syukur kehadirat Allah SWT yang telah memberikan rahmat serta hidayah-Nya sehingga website madrasah ini dapat terus dikembangkan sebagai sarana komunikasi digital interaktif.</p>
+                    <p>Sebagai kepala madrasah, saya berkomitmen penuh untuk menakhodai lembaga ini menuju pusat pendidikan Islami yang unggul and kompetitif. Kami percaya bahwa pendidikan terbaik adalah kolaborasi antara pembentukan karakter akhlakul karimah dan penajaman kompetensi akademis. Melalui platform ini, kami berharap seluruh perkembangan, prestasi, serta program madrasah dapat diakses dengan mudah oleh para orang tua, siswa, dan masyarakat luas.</p>
+                    <p>Mari bersama-sama bergandengan tangan untuk menciptakan generasi masa depan yang berilmu tinggi, berakhlak mulia, dan siap berkontribusi positif bagi agama, bangsa, dan negara.</p>
+                    <p><em>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</em></p>
+                </div>
+                <h3 style="color: #1e2a78; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">BIODATA SINGKAT</h3>
+                <table class="ks-table">
+                    <tr><td>Nama Lengkap</td><td>:</td><td><strong>AHMAD ZAINI, S.Pd, Gr</strong></td></tr>
+                    <tr><td>Jabatan</td><td>:</td><td>Kepala Madrasah MAS SABILIL MUKARROMAH</td></tr>
+                    <tr><td>Unit Kerja</td><td>:</td><td>Bercak, Cermee, Bondowoso</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION HALAMAN DATA - SAPRAS -->
+<div id="sapras-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #37474f 0%, #455a64 50%, #546e7a 100%);">
+        <h1>DATA MAS SABILIL MUKARROMAH</h1>
+        <p>Sarana & Prasarana</p>
+    </div>
+    <div class="about-container">
+        <h2>FASILITAS & SARANA PRASARANA</h2>
+        <p class="about-text">Berikut adalah daftar inventaris sarana prasarana utama pendukung kegiatan belajar mengajar di MAS SABILIL MUKARROMAH Bercak, Cermee, Bondowoso:</p>
+        <table class="tabel-data-sekolah">
+            <thead>
+                <tr><th>No</th><th>Nama Sarana / Fasilitas</th><th>Jumlah</th><th>Kondisi</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Ruang Kelas Pembelajaran</td><td>6 Ruang</td><td>Baik / Layak</td></tr>
+                <tr><td>2</td><td>Laboratorium Komputer (TIK)</td><td>1 Ruang</td><td>Sangat Baik</td></tr>
+                <tr><td>3</td><td>Perpustakaan Madrasah</td><td>1 Ruang</td><td>Baik</td></tr>
+                <tr><td>4</td><td>Kantor Guru & Tata Usaha</td><td>1 Ruang</td><td>Baik</td></tr>
+                <tr><td>5</td><td>Lapangan Kegiatan & Olahraga</td><td>1 Area</td><td>Baik</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SECTION HALAMAN DATA - GURU -->
+<div id="guru-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #004d40 0%, #00695c 50%, #00897b 100%);">
+        <h1>DATA MAS SABILIL MUKARROMAH</h1>
+        <p>Direktori Guru & Tenaga Pendidik</p>
+    </div>
+    <div class="about-container">
+        <h2>TENAGA PENDIDIK MAS SABILIL MUKARROMAH</h2>
+        <div class="kotak-ringkasan-data">
+            <div class="kartu-angka"><h4>Guru Tetap (GTY)</h4><p>8 Orang</p></div>
+            <div class="kartu-angka"><h4>Guru Tidak Tetap (GTT)</h4><p>4 Orang</p></div>
+            <div class="kartu-angka"><h4>Total Staff</h4><p>12 Orang</p></div>
+        </div>
+        <table class="tabel-data-sekolah">
+            <thead>
+                <tr><th>No</th><th>Nama Lengkap</th><th>Tugas Utama / Mata Pelajaran</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Kepala Madrasah, S.Pd, Gr</td><td>Kepala Madrasah</td><td>Guru Tetap</td></tr>
+                <tr><td>2</td><td>Guru 1, S.Pd</td><td>Waka Kurikulum</td><td>Guru Tetap</td></tr>
+                <tr><td>3</td><td>Guru 2, S.Sd</td><td>Guru Mapel</td><td>Guru Tetap</td></tr>
+                <tr><td>4</td><td>Guru 3, S.Pd</td><td>Guru Mapel</td><td>Guru GTT</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SECTION HALAMAN DATA - SISWA -->
+<div id="siswa-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #d84315 0%, #e64a19 50%, #f4511e 100%);">
+        <h1>DATA MAS SABILIL MUKARROMAH</h1>
+        <p>Statistik Peserta Didik</p>
+    </div>
+    <div class="about-container">
+        <h2>DATA POPULASI SISWA</h2>
+        <div class="kotak-ringkasan-data">
+            <div class="kartu-angka" style="border-left-color: #d84315"><h4>Kelas X</h4><p>35 Siswa</p></div>
+            <div class="kartu-angka" style="border-left-color: #d84315"><h4>Kelas XI</h4><p>30 Siswa</p></div>
+            <div class="kartu-angka" style="border-left-color: #d84315"><h4>Kelas XII</h4><p>25 Siswa</p></div>
+        </div>
+        <table class="tabel-data-sekolah">
+            <thead>
+                <tr><th>Tingkatan Kelas</th><th>Laki-Laki</th><th>Perempuan</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Kelas X (Sepuluh)</td><td>20 Siswa</td><td>15 Siswa</td><td>35 Siswa</td></tr>
+                <tr><td>Kelas XI (Sebelas)</td><td>12 Siswa</td><td>18 Siswa</td><td>30 Siswa</td></tr>
+                <tr><td>Kelas XII (Duabelas)</td><td>17 Siswa</td><td>13 Siswa</td><td>25 Siswa</td></tr>
+                <tr style="font-weight: bold; background: #fff3e0;"><td>Total Keseluruhan</td><td>49 Siswa</td><td>46 Siswa</td><td>90 Siswa</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SECTION HALAMAN INFORMASI - PENGUMUMAN -->
+<div id="pengumuman-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #ff8f00 0%, #ffb300 50%, #ffc107 100%);">
+        <h1>INFORMASI</h1>
+        <p>Pengumuman MAS SABILIL MUKARROMAH</p>
+    </div>
+    <div class="about-container">
+        <h2>PENGUMUMAN TERBARU</h2>
+        <p class="about-text">Simak informasi resmi, edaran publik, serta pengumuman penting berkala seputar operasional akademik MAS SABILIL MUKARROMAH di bawah ini:</p>
+        <div class="card-pengumuman">
+            <h3>Pendaftaran Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 telah Dibuka</h3>
+            <div class="meta-pengumuman"><i class="far fa-calendar"></i> Senin, 15 Juni 2026 | <i class="far fa-user"></i> Panitia PPDB</div>
+            <p class="about-text" style="margin:0;">Disampaikan kepada seluruh masyarakat dan calon wali murid bahwa pendaftaran peserta didik baru gelombang pertama resmi dibuka. Proses registrasi dapat dilakukan langsung di sekretariat madrasah setiap jam kerja.</p>
+        </div>
+        <div class="card-pengumuman">
+            <h3>Pelaksanaan Libur Semester Genap dan Pengambilan Rapor</h3>
+            <div class="meta-pengumuman"><i class="far fa-calendar"></i> Sabtu, 13 Juni 2026 | <i class="far fa-user"></i> Waka Kurikulum</div>
+            <p class="about-text" style="margin:0;">Sehubungan dengan berakhirnya kalender kegiatan belajar mengajar semester genap, maka pembagian rapor hasil evaluasi siswa akan dilaksanakan secara luring terikat protokol kepengurusan wali murid.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION HALAMAN INFORMASI - AGENDA KEGIATAN -->
+<div id="agenda-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 50%, #8e24aa 100%);">
+        <h1>INFORMASI</h1>
+        <p>Agenda Kegiatan MAS SABILIL MUKARROMAH</p>
+    </div>
+    <div class="about-container">
+        <h2>AGENDA KEGIATAN MENDATANG</h2>
+        <p class="about-text">Jadwal kegiatan kalender akademik, rapat rutin, program ekstrakurikuler, serta aksi sosial madrasah:</p>
+        <div class="grid-agenda">
+            <div class="card-agenda">
+                <div class="agenda-date-box">
+                    <span class="day">15</span>
+                    <span class="month">Jul 2026</span>
+                </div>
+                <div class="agenda-body">
+                    <h3>Masa Ta'aruf Siswa Madrasah (MATSAMA)</h3>
+                    <div class="agenda-detail-item"><i class="far fa-clock"></i> 07:00 WIB - Selesai</div>
+                    <div class="agenda-detail-item"><i class="fas fa-map-marker-alt"></i> Lingkungan Madrasah</div>
+                </div>
+            </div>
+            <div class="card-agenda">
+                <div class="agenda-date-box">
+                    <span class="day">20</span>
+                    <span class="month">Jul 2026</span>
+                </div>
+                <div class="agenda-body">
+                    <h3>Hari Pertama Masuk KBM Semester Ganjil</h3>
+                    <div class="agenda-detail-item"><i class="far fa-clock"></i> 06:45 WIB - 13:00 WIB</div>
+                    <div class="agenda-detail-item"><i class="fas fa-map-marker-alt"></i> Kelas Masing-Masing</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION HALAMAN APLIKASI UTAMA -->
+<div id="aplikasi-section" style="display: none;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3f51b5 100%);">
+        <h1>SISTEM LAYANAN</h1>
+        <p>Aplikasi Internal MAS SABILIL MUKARROMAH</p>
+    </div>
+    <div class="about-container">
+        <h2>PORTAL APLIKASI INTEGRASI</h2>
+        <p class="about-text">Gunakan tautan aplikasi penunjang administrasi digital dan manajemen akademik terpadu di lingkungan MAS SABILIL MUKARROMAH:</p>
+        <div class="grid-aplikasi">
+            <div class="card-aplikasi">
+                <div class="icon-aplikasi"><i class="fas fa-graduation-cap"></i></div>
+                <h3>E-Learning</h3>
+                <p>Ruang kelas digital untuk interaksi belajar mengajar, materi, dan tugas online.</p>
+                <button class="btn-aplikasi" onclick="jalankanProteksiAplikasi('E-Learning')">Buka Aplikasi</button>
+            </div>
+            <div class="card-aplikasi">
+                <div class="icon-aplikasi"><i class="fas fa-book-reader"></i></div>
+                <h3>E-Rapor</h3>
+                <p>Sistem penginputan dan peninjauan nilai evaluasi hasil belajar siswa secara digital.</p>
+                <button class="btn-aplikasi" onclick="jalankanProteksiAplikasi('E-Rapor')">Buka Aplikasi</button>
+            </div>
+            <div class="card-aplikasi">
+                <div class="icon-aplikasi"><i class="fas fa-user-check"></i></div>
+                <h3>Sistem Presensi</h3>
+                <p>Manajemen absensi kehadiran guru dan siswa terintegrasi waktu riil.</p>
+                <button class="btn-aplikasi" onclick="jalankanProteksiAplikasi('Sistem Presensi')">Buka Aplikasi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BERANDA UTAMA (DEFAULT HOMEPAGE VIEW) -->
+<div id="main-homepage-content">
+    <div class="judul">
+        <h2>Welcome to School</h2>
+        <h1>MAS SABILIL MUKARROMAH</h1>
+    </div>
+
+    <div class="slider">
+        <div class="slides" id="slides">
+            <img src="silder1.jpg">
+            <img src="silder2.jpg">
+            <img src="silder3.jpg">
+            <img src="silder4.jpg">
+            <img src="silder5.jpg">
+        </div>
+        <button class="prev" onclick="prevSlide()">❮</button>
+        <button class="next" onclick="nextSlide()">❯</button>
+        <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <h1>🎯</h1>
+            <h2>VISI MISI</h2>
+            <button class="btn" onclick="showSection('visimisi')">Selengkapnya</button>
+        </div>
+        <div class="card">
+            <h1>👤</h1>
+            <h2>KEPALA SEKOLAH</h2>
+            <button class="btn" onclick="showSection('kepala')">Selengkapnya</button>
+        </div>
+        <div class="card">
+            <h1>🏫</h1>
+            <h2>TENTANG SEKOLAH</h2>
+            <button class="btn" onclick="showSection('tentang')">Selengkapnya</button>
+        </div>
+    </div>
+
+    <!-- BERITA SUB-SECTION -->
+    <div class="news-section" id="news-section">
+        <div class="news-header">
+            <h2>BERANDA</h2>
+            <hr>
+            <p>Berita</p>
+        </div>
+        <div class="news-container">
+            <div class="main-news">
+                <div class="news-item" onclick="openModal('newsModal1')">
+                    <img src="img/berita1.jpg.jpeg" alt="Berita">
+                    <div class="news-body">
+                        <h3>SEMANGAT JUANG TINGGI MAS SABILIL MUKARROMAH MERAIH JUARA PROVINSI</h3>
+                        <div class="news-date"><i class="far fa-calendar"></i> Senin, 27 April 2026</div>
+                        <p class="news-excerpt">BONDOWOSO - Siswa-siswi MAS SABILIL MUKARROMAH berhasil mengukir prestasi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-news">
+                <div class="sidebar-title">Agenda Sekolah</div>
+                <div class="sidebar-item" onclick="alert('Agenda: Rapat Pleno')">
+                    <img src="img/agenda1.jpg.jpeg" alt="Agenda">
+                    <div class="sidebar-info">
+                        <h4>RAPAT PLENO KELULUSAN</h4>
+                        <span><i class="far fa-calendar"></i> Kam, 4 Mei 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALERI SUB-SECTION -->
+    <div class="news-section" id="gallery-section" style="background: #f9f9f9; border-top: 5px solid #2c2fa3;">
+        <div class="news-header">
+            <h2>BERANDA</h2>
+            <hr>
+            <p>Galeri</p>
+        </div>
+        <div class="news-container">
+            <div class="main-news">
+                <div class="news-item" style="flex-direction: column; height: auto;" onclick="openModal('galleryModal1')">
+                    <img src="img/galeri1.jpg.jpeg" style="width: 100%; height: 350px; object-fit: cover;">
+                    <div class="news-body">
+                        <p class="news-excerpt">Kegiatan Pramuka di Bumi Perkemahan Bondowoso.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="main-news">
+                <div class="news-item" style="flex-direction: column; height: auto;" onclick="openModal('galleryModal2')">
+                    <img src="img/galeri2.jpg.jpeg" style="width: 100%; height: 350px; object-fit: cover;">
+                    <div class="news-body">
+                        <p class="news-excerpt">Dokumentasi Paskibraka Kecamatan.</p>
+                        <button class="btn-galeri" onclick="event.stopPropagation(); alert('Membuka Detail...')">Lihat Detail »</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO SUB-SECTION -->
+    <div class="news-section" id="video-section" style="background: #ffffff; border-top: 5px solid #2c2fa3; display: none;">
+        <div class="news-header">
+            <h2>BERANDA</h2>
+            <hr>
+            <p>Video</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-item" style="max-width: 600px; margin: 0 auto;">
+                <video controls preload="auto" muted playsinline style="width: 100%; height: auto; display: block;">
+                    <source src="vidio/vidio haflatul imtihan mas sabilil mukarromah.mp4.mp4" type="video/mp4">
+                </video>
+                <div class="video-desc">Haflatul Imtihan MAS SABILIL MUKARROMAH</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL BOX LOG IN / REGISTER DESKTOP -->
+<div id="modalLoginHorizontal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="auth-tabs">
+            <button id="tab-login-btn" class="auth-tab-btn active" onclick="switchDesktopTab('login')">Login</button>
+            <button id="tab-register-btn" class="auth-tab-btn" onclick="switchDesktopTab('register')">Register</button>
+        </div>
+
+        <div id="desktop-login-view">
+            <h2>Login Sistem</h2>
+            <input type="text" id="d-user-login" placeholder="Username" class="auth-input-field">
+            <input type="password" id="d-pass-login" placeholder="Password" class="auth-input-field">
+            <div class="auth-btn-container">
+                <button onclick="prosesLoginAplikasi('d-user-login', 'd-pass-login', false)" class="btn auth-submit-btn" style="margin-top:0; background: #2c2fa3; color: white;">Masuk</button>
+                <button onclick="closeModal('modalLoginHorizontal')" class="btn auth-submit-btn" style="margin-top:0; background:#ddd; color:#333;">Batal</button>
+            </div>
+        </div>
+
+        <div id="desktop-register-view" style="display: none;">
+            <h2>Daftar Akun Baru</h2>
+            <input type="text" id="d-user-reg" placeholder="Buat Username Baru" class="auth-input-field">
+            <input type="password" id="d-pass-reg" placeholder="Buat Password Baru" class="auth-input-field">
+            <div class="auth-btn-container">
+                <button onclick="prosesRegisterAplikasi('d-user-reg', 'd-pass-reg', false)" class="btn auth-submit-btn" style="margin-top:0; background: #4caf50; color: white;">Aktivasi Akun</button>
+                <button onclick="closeModal('modalLoginHorizontal')" class="btn auth-submit-btn" style="margin-top:0; background:#ddd; color:#333;">Batal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UPDATE FOOTER MENGIKUTI SCREENSHOT 2026-06-28 221421.png -->
+<div class="footer-info">
+    <div class="info-text">
+        <span><i class="fas fa-envelope"></i> info@mas-sabilil-mukarromah.sch.id</span>
+        <span><i class="fas fa-phone"></i> 0332-561617</span>
+        <span><i class="fas fa-map-marker-alt"></i> (35) Jawa Timur, (35.11) Kab. Bondowoso, (35.11.15) Cermee, Jl. Raya Cermee No. 35</span>
+    </div>
+    <div class="sosmed-icons">
+        <a href="#" class="sm-logo-circle">SM</a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+</div>
+
+<div class="footer-bottom">
+    Copyright 2026 . Designed by schoolmedia. All rights reserved v5.0.0
+</div>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const total = slides ? slides.children.length : 0;
+const dotsContainer = document.getElementById("dots");
+
+if(dotsContainer && total > 0) {
+    for (let i = 0; i < total; i++) {
+        let dot = document.createElement("span");
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+}
+
+function updateSlider() {
+    if(slides) {
+        slides.style.transform = "translateX(-" + index * 100 + "%)";
+        let dots = document.querySelectorAll(".dots span");
+        dots.forEach(d => d.classList.remove("active"));
+        if(dots[index]) dots[index].classList.add("active");
+    }
+}
+
+function nextSlide() { index = (index + 1) % total; updateSlider(); }
+function prevSlide() { index = (index - 1 + total) % total; updateSlider(); }
+function goToSlide(i) { index = i; updateSlider(); }
+
+function toggleMenu() { document.getElementById("menuFull").style.display = "flex"; }
+function closeMenu() { document.getElementById("menuFull").style.display = "none"; }
+
+function toggleDropdown(id) {
+    const sub = document.getElementById(id);
+    sub.style.display = (sub.style.display === "block") ? "none" : "block";
+}
+
+function setActive(el) {
+    let items = document.querySelectorAll(".menu-full li");
+    items.forEach(i => i.classList.remove("active-menu"));
+    el.classList.add("active-menu");
+}
+
+function toggleLogin() {
+    const box = document.getElementById("loginBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+    document.body.style.overflow = "hidden";
+    switchDesktopTab('login');
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+/* FUNGSI NAVIGASI CORE INTERFACE */
+function showSection(target) {
+    const homeContent = document.getElementById('main-homepage-content');
+    const aboutContent = document.getElementById('about-school-section');
+    const vmContent = document.getElementById('visi-misi-section');
+    const kepalaContent = document.getElementById('kepala-sekolah-section');
+    const saprasContent = document.getElementById('sapras-section');
+    const guruContent = document.getElementById('guru-section');
+    const siswaContent = document.getElementById('siswa-section');
+    const pengumumanContent = document.getElementById('pengumuman-section');
+    const agendaContent = document.getElementById('agenda-section');
+    const aplikasiContent = document.getElementById('aplikasi-section');
+
+    if(homeContent) homeContent.style.display = 'none';
+    if(aboutContent) aboutContent.style.display = 'none';
+    if(vmContent) vmContent.style.display = 'none';
+    if(kepalaContent) kepalaContent.style.display = 'none';
+    if(saprasContent) saprasContent.style.display = 'none';
+    if(guruContent) guruContent.style.display = 'none';
+    if(siswaContent) siswaContent.style.display = 'none';
+    if(pengumumanContent) pengumumanContent.style.display = 'none';
+    if(agendaContent) agendaContent.style.display = 'none';
+    if(aplikasiContent) aplikasiContent.style.display = 'none';
+
+    if (target === 'beranda' && homeContent) {
+        homeContent.style.display = 'block';
+    } else if (target === 'tentang' && aboutContent) {
+        aboutContent.style.display = 'block';
+    } else if (target === 'visimisi' && vmContent) {
+        vmContent.style.display = 'block';
+    } else if (target === 'kepala' && kepalaContent) {
+        kepalaContent.style.display = 'block';
+    } else if (target === 'sapras' && saprasContent) {
+        saprasContent.style.display = 'block';
+    } else if (target === 'guru' && guruContent) {
+        guruContent.style.display = 'block';
+    } else if (target === 'siswa' && siswaContent) {
+        siswaContent.style.display = 'block';
+    } else if (target === 'pengumuman' && pengumumanContent) {
+        pengumumanContent.style.display = 'block';
+    } else if (target === 'agenda' && agendaContent) {
+        agendaContent.style.display = 'block';
+    } else if (target === 'aplikasi' && aplikasiContent) {
+        aplikasiContent.style.display = 'block';
+    }
+    
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function filterBeranda(type) {
+    showSection('beranda');
+    const beritaSec = document.getElementById('news-section');
+    const galeriSec = document.getElementById('gallery-section');
+    const videoSec = document.getElementById('video-section');
+
+    if (type === 'berita') {
+        beritaSec.style.display = 'block';
+        galeriSec.style.display = 'none';
+        videoSec.style.display = 'none';
+        beritaSec.scrollIntoView({behavior: 'smooth'});
+    } else if (type === 'galeri') {
+        beritaSec.style.display = 'none';
+        galeriSec.style.display = 'block';
+        videoSec.style.display = 'none';
+        galeriSec.scrollIntoView({behavior: 'smooth'});
+    } else if (type === 'video') {
+        beritaSec.style.display = 'none';
+        galeriSec.style.display = 'none';
+        videoSec.style.display = 'block';
+        videoSec.scrollIntoView({behavior: 'smooth'});
+    }
+}
+
+if(total > 0) {
+    setInterval(nextSlide, 3000);
+    updateSlider();
+}
+
+/* SISTEM AUTENTIKASI: REGISTER & INTERACTION VALIDATION PROTECTION */
+let statusLoginUser = localStorage.getItem('loggedUser') || null;
+
+if(statusLoginUser) {
+    setNamaUserLogged(statusLoginUser);
+}
+
+function switchDesktopTab(type) {
+    const loginView = document.getElementById('desktop-login-view');
+    const registerView = document.getElementById('desktop-register-view');
+    const tabLogin = document.getElementById('tab-login-btn');
+    const tabRegister = document.getElementById('tab-register-btn');
+
+    if(type === 'login') {
+        loginView.style.display = 'block';
+        registerView.style.display = 'none';
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+    } else {
+        loginView.style.display = 'none';
+        registerView.style.display = 'block';
+        tabLogin.classList.remove('active');
+        tabRegister.classList.add('active');
+    }
+}
+
+function switchMobileAuth(type) {
+    const mobileLogin = document.getElementById('mobile-login-form-area');
+    const mobileRegister = document.getElementById('mobile-register-form-area');
+    const tabMlib = document.getElementById('mobile-tab-login');
+    const tabMreg = document.getElementById('mobile-tab-register');
+
+    if(type === 'login') {
+        mobileLogin.style.display = 'block';
+        mobileRegister.style.display = 'none';
+        tabMlib.style.color = 'blue';
+        tabMlib.style.borderBottom = '2px solid blue';
+        tabMreg.style.color = 'gray';
+        tabMreg.style.borderBottom = 'none';
+    } else {
+        mobileLogin.style.display = 'none';
+        mobileRegister.style.display = 'block';
+        tabMreg.style.color = 'blue';
+        tabMreg.style.borderBottom = '2px solid blue';
+        tabMlib.style.color = 'gray';
+        tabMlib.style.borderBottom = 'none';
+    }
+}
+
+function prosesRegisterAplikasi(userFieldId, passFieldId, isMobile) {
+    const usernameInput = document.getElementById(userFieldId).value.trim();
+    const passwordInput = document.getElementById(passFieldId).value.trim();
+
+    if(usernameInput === "" || passwordInput === "") {
+        alert("Peringatan: Kolom Username atau Password pendaftaran tidak boleh kosong!");
+        return;
+    }
+
+    let databaseUser = JSON.parse(localStorage.getItem('appUsersDatabase')) || [];
+    let cekUserExist = databaseUser.some(akun => akun.username.toLowerCase() === usernameInput.toLowerCase());
+
+    if(cekUserExist) {
+        alert("Gagal: Nama pengguna '" + usernameInput + "' sudah digunakan. Pilih nama lain.");
+        return;
+    }
+
+    databaseUser.push({ username: usernameInput, password: passwordInput });
+    localStorage.setItem('appUsersDatabase', JSON.stringify(databaseUser));
+
+    alert("Aktivasi Sukses! Akun '" + usernameInput + "' terdaftar. Silakan masuk melalui formulir login.");
+    
+    document.getElementById(userFieldId).value = "";
+    document.getElementById(passFieldId).value = "";
+
+    if(isMobile) {
+        switchMobileAuth('login');
+    } else {
+        switchDesktopTab('login');
+    }
+}
+
+function prosesLoginAplikasi(userFieldId, passFieldId, isMobile) {
+    const usernameInput = document.getElementById(userFieldId).value.trim();
+    const passwordInput = document.getElementById(passFieldId).value.trim();
+
+    if(usernameInput === "" || passwordInput === "") {
+        alert("Peringatan: Username dan Password harus diisi!");
+        return;
+    }
+
+    let databaseUser = JSON.parse(localStorage.getItem('appUsersDatabase')) || [];
+    let akunDitemukan = databaseUser.find(akun => akun.username === usernameInput && akun.password === passwordInput);
+
+    if(akunDitemukan) {
+        alert("Selamat Datang " + usernameInput + "! Login Berhasil.");
+        localStorage.setItem('loggedUser', usernameInput);
+        statusLoginUser = usernameInput;
+        
+        setNamaUserLogged(usernameInput);
+
+        document.getElementById(userFieldId).value = "";
+        document.getElementById(passFieldId).value = "";
+
+        if(isMobile) {
+            toggleLogin();
+            closeMenu();
+        } else {
+            closeModal('modalLoginHorizontal');
+        }
+    } else {
+        alert("Gagal: Kombinasi Username atau Password salah / belum diaktivasi!");
+    }
+}
+
+function setNamaUserLogged(nama) {
+    const desktopLoginBtn = document.getElementById('desktop-login-text');
+    const mobileLoginTrigger = document.getElementById('mobile-login-trigger');
+    
+    if(desktopLoginBtn) desktopLoginBtn.innerText = "Hi, " + nama;
+    if(mobileLoginTrigger) mobileLoginTrigger.innerText = "Hi, " + nama;
+}
+
+function jalankanProteksiAplikasi(namaAplikasi) {
+    if(!statusLoginUser) {
+        alert("Akses Ditolak: Anda harus mendaftar (Register) and Login terlebih dahulu untuk menggunakan modul " + namaAplikasi + "!");
+        if(window.innerWidth <= 992) {
+            toggleMenu();
+            toggleLogin();
+        } else {
+            openModal('modalLoginHorizontal');
+        }
+    } else {
+        alert("Berhasil: Membuka sistem internal aplikasi " + namaAplikasi + ". Selamat bekerja!");
+    }
+}
+</script>
+
+</body>
+</html>
